@@ -1142,18 +1142,18 @@ export default function Home() {
                       className="flex justify-center flex-wrap gap-2 sm:gap-3 mt-6"
                     >
                       {[
-                        { id: "all", label: `All Videos (${videosData.length})` },
+                        { id: "all", label: "All Videos" },
                         {
                           id: "reels",
-                          label: `Reels & Hooks (${videosData.filter((video) => video.tab === "reels").length})`,
+                          label: "Reels & Hooks",
                         },
                         {
                           id: "commercial",
-                          label: `Commercial & Sports (${videosData.filter((video) => video.tab === "commercial").length})`,
+                          label: "Commercial & Sports",
                         },
                         {
                           id: "cinematic",
-                          label: `Cinematic & Narrative (${videosData.filter((video) => video.tab === "cinematic").length})`,
+                          label: "Cinematic & Narrative",
                         },
                       ]
                         .filter((tab) => tab.id === "all" || videosData.some((video) => video.tab === tab.id))
