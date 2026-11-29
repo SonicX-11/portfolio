@@ -1264,7 +1264,7 @@ export default function Home() {
                   <div className="p-8 rounded-[32px] bg-white/[0.03] backdrop-blur-2xl border border-white/10 flex flex-col justify-between h-full shadow-2xl text-center md:text-left">
                     <div>
                       <div className="flex justify-center items-center mb-4 md:justify-between">
-                        <span className="text-[#6E9BFF] text-sm tracking-widest font-mono">{rev.rating}</span>
+                        <span className="text-[#6E9BFF] text-sm tracking-widest font-mono">{Array.from(rev.rating).map((c, i) => (<span key={i} className="star-spin">{c}</span>))}</span>
                         <span className="text-3xl text-white/20 font-serif leading-none">“</span>
                       </div>
                       <p className="text-[#F2F4F8]/85 text-base sm:text-lg leading-relaxed mb-6 font-light">

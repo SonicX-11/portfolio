@@ -162,7 +162,7 @@ export default function PricingPage() {
                         key={feature}
                         className="flex items-start justify-center gap-2 text-center text-sm font-light leading-relaxed text-[#F2F4F8]/80"
                       >
-                        <span className="mt-0.5 inline-block select-none text-base text-[#6E9BFF]">✦</span>
+                        <span className="star-spin mt-0.5 inline-block select-none text-base text-[#6E9BFF]">✦</span>
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -198,7 +198,7 @@ export default function PricingPage() {
 
           <div className="rounded-[36px] border border-white/10 bg-white/[0.02] p-8 shadow-2xl backdrop-blur-2xl sm:p-12">
             <div className="mb-8 flex flex-col items-center gap-2 text-center">
-              <span className="text-xl text-[#6E9BFF]">✦</span>
+              <span className="star-spin inline-block text-xl text-[#6E9BFF]">✦</span>
               <h2 className="text-2xl font-bold uppercase tracking-wide">General Terms</h2>
             </div>
             <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 no-scrollbar md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0">

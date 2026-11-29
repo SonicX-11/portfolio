@@ -73,3 +73,8 @@ h1, h2, h3, .font-display { font-family: var(--font-playfair), var(--font-thmany
   .m-nav-icons { padding-top: 12px; margin-top: -4px; border-top: 1px solid rgba(255,255,255,.1); gap: 14px !important; }
   .m-nav-icons a { width: 40px !important; height: 40px !important; }
 }
+
+/* slow rotation for star glyphs */
+.star-spin { display: inline-block; animation: star-spin 16s linear infinite; transform-origin: 50% 55%; }
+@keyframes star-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .star-spin { animation: none; } }
