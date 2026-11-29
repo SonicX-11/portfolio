@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import localFont from "next/font/local";
 import { Inter, Playfair_Display } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -22,6 +23,15 @@ const jsonLd = {
   founder: { "@type": "Person", name: "Ebrahim Fadel" },
   sameAs: ["https://www.instagram.com/ebrahimfadel_8/"],
 };
+
+const thmanyah = localFont({
+  src: [
+    { path: "./fonts/thmanyah-serif-display-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/thmanyah-serif-display-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-thmanyah",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -66,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${thmanyah.variable}`}>
       <body>
         <script
           type="application/ld+json"
