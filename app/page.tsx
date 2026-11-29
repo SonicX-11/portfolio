@@ -1120,7 +1120,7 @@ export default function Home() {
               <div className="relative inline-block mt-3">
                 <button
                   onClick={() => setIsVideoMenuOpen(!isVideoMenuOpen)}
-                  className="group inline-flex items-center gap-3 sm:gap-4 hero-heading font-black uppercase text-2xl sm:text-5xl md:text-6xl hover:opacity-90 transition-all cursor-pointer select-none"
+                  className="group inline-flex items-center gap-3 sm:gap-4 font-display hero-heading font-black uppercase text-2xl sm:text-5xl md:text-6xl hover:opacity-90 transition-all cursor-pointer select-none"
                 >
                   <span>Featured Video Cuts</span>
                   <span
@@ -1299,7 +1299,7 @@ export default function Home() {
               <div className="relative inline-block mt-3">
                 <button
                   onClick={() => setIsThumbnailsMenuOpen(!isThumbnailsMenuOpen)}
-                  className="group inline-flex items-center gap-3 sm:gap-4 hero-heading font-black uppercase text-3xl sm:text-5xl md:text-6xl hover:opacity-90 transition-all cursor-pointer select-none"
+                  className="group inline-flex items-center gap-3 sm:gap-4 font-display hero-heading font-black uppercase text-3xl sm:text-5xl md:text-6xl hover:opacity-90 transition-all cursor-pointer select-none"
                 >
                   <span>Thumbnails & Covers</span>
                   <span

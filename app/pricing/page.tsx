@@ -205,7 +205,7 @@ export default function PricingPage() {
               {generalTerms.map((term, index) => (
                 <div
                   key={term.title}
-                  className={`w-[82vw] max-w-[360px] shrink-0 snap-center rounded-2xl border border-white/5 bg-white/[0.02] p-6 md:w-auto md:max-w-none md:shrink ${
+                  className={`w-[86%] max-w-[360px] shrink-0 snap-center rounded-2xl border border-white/5 bg-white/[0.02] p-6 md:w-auto md:max-w-none md:shrink ${
                     index === 0 ? "border-[#6E9BFF]/30 bg-[#6E9BFF]/5 md:col-span-2" : ""
                   }`}
                 >
