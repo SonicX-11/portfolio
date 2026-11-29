@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { Inter, Playfair_Display } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], style: ["italic"], weight: ["400", "700"], variable: "--font-playfair", display: "swap" });
+const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal"], weight: ["400", "700"], variable: "--font-playfair", display: "swap" });
 
 
 const SITE_URL = "https://portfolio-two-ashen-80.vercel.app";

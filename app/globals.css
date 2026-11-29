@@ -36,7 +36,7 @@ body {
   }
 }
 
-h1, h2, h3, .font-display { font-family: var(--font-playfair), var(--font-thmanyah), serif; font-style: italic; }
+h1, h2, h3, .font-display { font-family: var(--font-playfair), var(--font-thmanyah), serif; font-style: normal; }
 :lang(ar), [dir="rtl"] { font-family: var(--font-thmanyah), var(--font-inter), serif; font-style: normal; }
 .hero-heading {
   background: linear-gradient(180deg, #9AA3B5 0%, #F2F4F8 100%);
