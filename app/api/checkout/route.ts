@@ -1,36 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+const MAX_FIELD = 2000;
+
 export async function POST(req: NextRequest) {
+  const endpoint = process.env.SHEET_WEBHOOK_URL;
+  const secret = process.env.SHEET_SECRET;
+
+  if (!endpoint || !secret) {
+    return NextResponse.json({ ok: false, error: 'not configured' }, { status: 503 });
+  }
+
   try {
-    const formData = await req.formData();
+    const form = await req.formData();
+    const payload = new URLSearchParams();
 
-    const payload = {
-      name: formData.get('name'),
-      phone: formData.get('phone'),
-      whatsapp: formData.get('whatsapp'),
-      email: formData.get('email'),
-      package: formData.get('tierName'),
-      count: formData.get('videoCount'),
-      subtotal: formData.get('subtotal'),
-      discount: formData.get('discount') || 0,
-      total: formData.get('total'),
-      deposit: formData.get('deposit'),
-      deliveryDate: formData.get('deliveryDate'),
-      driveLink: formData.get('driveLink'),
-      receiptUrl: formData.get('receiptUrl'),
-      timestamp: new Date().toISOString(),
-    };
-
-    const webhookUrl = 'azox7htjgfp69r0xx2ew06snt9fphh0@hook.us2.make.com';
-
-    await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+    form.forEach((value, key) => {
+      if (key === 'secret' || typeof value !== 'string') return;
+      payload.set(key, value.slice(0, MAX_FIELD));
     });
 
-    return NextResponse.json({ success: true, message: 'تم إرسال الطلب بنجاح' });
+    if (!payload.get('invoice_no') || !payload.get('client_name') || !payload.get('phone')) {
+      return NextResponse.json({ ok: false, error: 'missing fields' }, { status: 400 });
+    }
+
+    payload.set('secret', secret);
+
+    const res = await fetch(endpoint, { method: 'POST', body: payload, redirect: 'follow' });
+    if (!res.ok) {
+      return NextResponse.json({ ok: false, error: 'sheet rejected the order' }, { status: 502 });
+    }
+
+    return NextResponse.json({ ok: true });
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
   }
 }

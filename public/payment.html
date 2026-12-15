@@ -882,9 +882,8 @@ const DEPOSIT_RATE    = 0.25;
 const PRIORITY_FEE    = 500;                      // رسوم الأولوية
 const FLEX_DAYS       = 3;                        // مهلة المرونة بعد موعد التسليم
 const COUPONS = { 'VIP100':100, 'FRIENDS50':50, 'SPECIAL200':200 };
-// رابط الـ Webhook من Make.com (Custom webhook). سيبه فاضي لو مش عايز إرسال تلقائي
-const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyxfBWBmdiJz1G37PUTeGEUjk4MrH6ePAFfdH7JVN29zOGGIG3JZWJw8eA5e6phjrGC8Q/exec';
-const WEBHOOK_SECRET = 'ibf-7Kq92xLm4Pz'; // فلتر عليه في Make: secret = القيمة دي
+// إرسال الطلب بيعدي على سيرفر الموقع (/api/checkout) وهو اللي بيكلم الشيت
+const ORDER_ENDPOINT = '/api/checkout';
 
 /* ----- جدول الأعمال ----- */
 // أيام الإجازة الأسبوعية (0=الأحد ... 5=الجمعة ... 6=السبت). مثال: [5] يعني الجمعة إجازة
@@ -1213,14 +1212,13 @@ function buildEmail(inv){
   return { subject, body: en.join('\n') + '\n\n' + ar.join('\n') };
 }
 
-/* ===== إرسال الطلب لـ Make.com (Webhook) ===== */
+/* ===== إرسال الطلب للشيت ===== */
 let sessionInvoiceNo = null, lastInv = null, lastSentSig = null, webhookSentOnce = false;
 
 function sendToWebhook(inv){
-  if (!WEBHOOK_URL || !inv) return;
+  if (!ORDER_ENDPOINT || !inv) return;
   const t = inv.t, s = t.s;
   const payload = {
-    secret: WEBHOOK_SECRET,
     invoice_no: inv.no,
     order_date: iso(inv.issued),
     client_name: inv.name,
@@ -1250,8 +1248,8 @@ function sendToWebhook(inv){
   payload.is_update = webhookSentOnce ? 'yes' : 'no';
   lastSentSig = sig; webhookSentOnce = true;
   try {
-    // form-urlencoded + no-cors = طلب بسيط بدون مشاكل CORS، و Make بيقرأه عادي
-    fetch(WEBHOOK_URL, { method:'POST', mode:'no-cors', keepalive:true, body:new URLSearchParams(payload) }).catch(function(){});
+    // form-urlencoded لنفس الموقع: السيرفر بيضيف السر ويكلم الشيت
+    fetch(ORDER_ENDPOINT, { method:'POST', keepalive:true, body:new URLSearchParams(payload) }).catch(function(){});
   } catch(e) {}
 }
 
