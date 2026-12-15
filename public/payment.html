@@ -1270,9 +1270,16 @@ async function sendToWebhook(inv, force){
   setOrderStatus('pending', 'جاري تسجيل الطلب…');
   try {
     // form-urlencoded لنفس الموقع: السيرفر بيضيف السر ويكلم الشيت، والرد هو اللي بيقولنا الطلب اتسجل ولا لأ
-    const res = await fetch(ORDER_ENDPOINT, { method:'POST', keepalive:true, body:new URLSearchParams(payload) });
-    let ok = res.ok;
-    if (ok) { try { const j = await res.json(); ok = !!j.ok; } catch(e) { ok = false; } }
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    let ok = false;
+    try {
+      const res = await fetch(ORDER_ENDPOINT, { method:'POST', keepalive:true, body:new URLSearchParams(payload), signal: ctrl.signal });
+      ok = res.ok;
+      if (ok) { try { const j = await res.json(); ok = !!j.ok; } catch(e) { ok = false; } }
+    } finally {
+      clearTimeout(timer);
+    }
     if (ok) setOrderStatus('ok', 'تم تسجيل الطلب عندنا ✓ — رقم الفاتورة ' + esc(inv.no));
     else orderFailed();
   } catch(e) {
