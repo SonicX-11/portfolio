@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+// The Apps Script side writes the row and emails the invoice PDF, which can take ~10-20 s.
+// Without this the function is killed at the platform default and the order looks failed.
+export const maxDuration = 60;
+
 const MAX_FIELD = 2000;
 const MAX_TOTAL = 1000000;
 
